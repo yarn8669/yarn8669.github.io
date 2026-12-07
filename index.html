@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>国伦品产品产区 | 产区溯源与品质地图</title>
+<meta name="description" content="国伦品产品产区官方页面，系统呈现核心产区分布、风土特征、品控标准与代表产品，帮助用户理解国伦品产品产区的品质逻辑与溯源体系。">
+<meta name="keywords" content="国伦品产品产区,产区分级,风土特征,原产地溯源,品质标准,产区地图">
+<meta name="theme-color" content="#1d3b5c">
+<link rel="canonical" href="https://www.guolunpin.com/">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+  :root{
+    --brand:#1d3b5c;
+    --brand-2:#2f6a8f;
+    --accent:#c9a227;
+    --accent-soft:#f0e3b6;
+    --ink:#1a2230;
+    --ink-soft:#4a5a6d;
+    --line:#dbe3ec;
+    --bg:#f5f8fb;
+    --bg-2:#e9f0f6;
+    --white:#ffffff;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(23,43,66,.10);
+    --shadow-sm:0 4px 14px rgba(23,43,66,.08);
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--brand-2);text-decoration:none;}
+  a:hover,a:focus-visible{color:var(--accent);text-decoration:underline;}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px;}
+  h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em;color:var(--brand);font-weight:700;}
+  h1{font-size:clamp(1.7rem,3.6vw,2.6rem);}
+  h2{font-size:clamp(1.35rem,2.6vw,1.9rem);}
+  h3{font-size:clamp(1.08rem,1.6vw,1.25rem);}
+  p{margin:0 0 1em;}
+  .wrap{width:min(100% - 2.2rem,var(--maxw));margin-inline:auto;}
+  .section{padding:clamp(2.4rem,5vw,4.4rem) 0;}
+  .section-alt{background:var(--white);}
+  .eyebrow{
+    display:inline-block;font-size:.78rem;letter-spacing:.18em;
+    color:var(--brand-2);text-transform:uppercase;font-weight:700;
+    border-left:3px solid var(--accent);padding-left:.6rem;margin-bottom:.9rem;
+  }
+  .lead{color:var(--ink-soft);font-size:1.03rem;max-width:62ch;}
+
+  /* 顶部导航 */
+  .site-header{
+    position:sticky;top:0;z-index:60;
+    background:rgba(255,255,255,.93);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-bar{display:flex;align-items:center;gap:1rem;justify-content:space-between;padding:.7rem 0;}
+  .logo{display:flex;align-items:center;gap:.6rem;font-weight:800;color:var(--brand);font-size:1.08rem;letter-spacing:.02em;}
+  .logo-mark{
+    width:34px;height:34px;border-radius:9px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--brand) 0%,var(--brand-2) 60%,var(--accent) 130%);
+    display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:800;
+  }
+  .logo small{display:block;font-size:.68rem;font-weight:500;color:var(--ink-soft);letter-spacing:.12em;}
+  .nav-links{display:flex;align-items:center;gap:.35rem;list-style:none;margin:0;padding:0;}
+  .nav-links a{
+    display:block;padding:.45rem .7rem;border-radius:8px;
+    font-size:.93rem;color:var(--ink);font-weight:500;
+  }
+  .nav-links a:hover,.nav-links a:focus-visible{background:var(--bg-2);color:var(--brand);text-decoration:none;}
+  .nav-links a.active{color:var(--brand);background:var(--accent-soft);font-weight:700;}
+  .nav-cta{
+    display:inline-flex;align-items:center;gap:.4rem;
+    background:var(--brand);color:#fff;padding:.5rem 1rem;border-radius:999px;
+    font-size:.9rem;font-weight:600;white-space:nowrap;border:0;cursor:pointer;
+  }
+  .nav-cta:hover,.nav-cta:focus-visible{background:var(--brand-2);color:#fff;text-decoration:none;}
+  .menu-toggle{
+    display:none;background:var(--bg-2);border:1px solid var(--line);
+    border-radius:9px;padding:.5rem .6rem;cursor:pointer;color:var(--brand);
+    font-size:1.1rem;line-height:1;
+  }
+
+  /* Hero */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(900px 420px at 88% -10%,rgba(201,162,39,.22),transparent 60%),
+      linear-gradient(160deg,#1d3b5c 0%,#24496e 48%,#2f6a8f 100%);
+    color:#eaf2f8;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.4rem,4vw,3rem);
+    align-items:center;padding:clamp(2.6rem,6vw,4.8rem) 0;
+  }
+  .hero h1{color:#fff;margin-bottom:.5rem;}
+  .hero .kicker{color:var(--accent);font-weight:700;letter-spacing:.16em;font-size:.8rem;margin-bottom:.8rem;}
+  .hero p{color:#cfdeea;max-width:56ch;}
+  .hero-badges{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0 1.5rem;padding:0;list-style:none;}
+  .hero-badges li{
+    background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);
+    padding:.3rem .75rem;border-radius:999px;font-size:.82rem;color:#e6eef6;
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+    padding:.68rem 1.35rem;border-radius:10px;font-weight:700;font-size:.95rem;
+    border:1px solid transparent;cursor:pointer;transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--accent);color:#233043;}
+  .btn-primary:hover{background:#dcb536;color:#233043;text-decoration:none;box-shadow:0 8px 20px rgba(201,162,39,.35);}
+  .btn-ghost{background:transparent;color:#eaf2f8;border-color:rgba(255,255,255,.45);}
+  .btn-ghost:hover{background:rgba(255,255,255,.12);color:#fff;text-decoration:none;}
+  .hero-figure{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 22px 48px rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.18);}
+  .hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%;}
+  .hero-figure figcaption{
+    position:absolute;left:0;right:0;bottom:0;padding:.7rem .9rem;font-size:.8rem;color:#eaf2f8;
+    background:linear-gradient(to top,rgba(12,28,44,.85),transparent);
+  }
+  .hero-stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.18);
+    border-top:1px solid rgba(255,255,255,.18);
+  }
+  .hero-stats div{background:rgba(14,32,50,.55);padding:1rem .8rem;text-align:center;}
+  .hero-stats strong{display:block;font-size:clamp(1.2rem,2.4vw,1.6rem);color:#fff;}
+  .hero-stats span{font-size:.78rem;color:#b9cddd;letter-spacing:.06em;}
+
+  /* 通用卡片网格 */
+  .grid{display:grid;gap:1.1rem;}
+  .grid-3{grid-template-columns:repeat(3,1fr);}
+  .grid-2{grid-template-columns:repeat(2,1fr);}
+  .card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.4rem;box-shadow:var(--shadow-sm);
+    transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c3d4e3;}
+  .card h3{margin-bottom:.5rem;}
+  .card p{color:var(--ink-soft);font-size:.95rem;margin-bottom:0;}
+  .card .tag{
+    display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.08em;
+    color:var(--brand-2);background:var(--bg-2);border-radius:999px;padding:.18rem .6rem;margin-bottom:.7rem;
+  }
+
+  /* 产区地图 */
+  .map-layout{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(1.4rem,4vw,2.6rem);align-items:start;}
+  .map-figure{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);}
+  .map-figure img{width:100%;aspect-ratio:5/4;object-fit:cover;}
+  .map-figure figcaption{padding:.6rem .9rem;font-size:.8rem;color:var(--ink-soft);background:var(--bg-2);}
+  .region-list{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;}
+  .region-item{
+    display:flex;gap:.9rem;align-items:flex-start;
+    background:var(--white);border:1px solid var(--line);border-radius:12px;
+    padding:.85rem 1rem;transition:border-color .2s ease,background .2s ease;
+  }
+  .region-item:hover{border-color:var(--brand-2);background:#fbfdff;}
+  .region-item .no{
+    flex:0 0 auto;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;
+    background:var(--brand);color:#fff;font-size:.82rem;font-weight:800;
+  }
+  .region-item h4{margin:0 0 .15rem;font-size:1rem;color:var(--brand);}
+  .region-item p{margin:0;font-size:.88rem;color:var(--ink-soft);}
+
+  /* 筛选 */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0 1.4rem;}
+  .chip{
+    background:var(--white);border:1px solid var(--line);color:var(--ink-soft);
+    padding:.42rem .95rem;border-radius:999px;font-size:.87rem;cursor:pointer;font-weight:600;
+    transition:all .18s ease;
+  }
+  .chip:hover{border-color:var(--brand-2);color:var(--brand);}
+  .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;}
+  .product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;}
+  .product-card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;
+    transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .product-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+  .product-card img{aspect-ratio:16/10;object-fit:cover;width:100%;}
+  .product-body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.4rem;flex:1;}
+  .product-body h3{font-size:1.02rem;margin:0;}
+  .product-body p{font-size:.88rem;color:var(--ink-soft);margin:0;}
+  .product-meta{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.7rem;gap:.6rem;flex-wrap:wrap;}
+  .origin{font-size:.78rem;color:var(--brand-2);font-weight:700;background:var(--bg-2);padding:.16rem .55rem;border-radius:6px;}
+  .like-btn{
+    display:inline-flex;align-items:center;gap:.35rem;background:var(--bg);border:1px solid var(--line);
+    color:var(--ink-soft);border-radius:999px;padding:.28rem .7rem;font-size:.82rem;cursor:pointer;
+    transition:all .18s ease;font-weight:600;
+  }
+  .like-btn:hover{border-color:var(--accent);color:var(--brand);}
+  .like-btn[data-liked="true"]{background:var(--accent-soft);border-color:var(--accent);color:#7a5c05;}
+  .empty-tip{
+    grid-column:1/-1;text-align:center;color:var(--ink-soft);
+    background:var(--bg-2);border:1px dashed var(--line);border-radius:var(--radius);padding:2rem 1rem;font-size:.95rem;
+  }
+
+  /* 品控流程 */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:step;}
+  .step{
+    counter-increment:step;position:relative;background:var(--white);
+    border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.1rem;box-shadow:var(--shadow-sm);
+  }
+  .step::before{
+    content:"0" counter(step);display:block;font-size:.8rem;font-weight:800;
+    letter-spacing:.1em;color:var(--accent);margin-bottom:.5rem;
+  }
+  .step h3{font-size:1rem;margin-bottom:.35rem;}
+  .step p{font-size:.88rem;color:var(--ink-soft);margin:0;}
+
+  /* 数据/信任 */
+  .trust-band{
+    background:linear-gradient(120deg,#132c45,#1d3b5c 55%,#2b5a80);
+    color:#e6eff7;border-radius:18px;padding:clamp(1.6rem,4vw,2.6rem);
+    display:grid;grid-template-columns:1.2fr 1fr;gap:1.6rem;align-items:center;
+  }
+  .trust-band h2{color:#fff;}
+  .trust-band p{color:#c8dbea;}
+  .trust-nums{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;}
+  .trust-nums div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:.9rem;text-align:center;}
+  .trust-nums strong{display:block;font-size:1.35rem;color:var(--accent);}
+  .trust-nums span{font-size:.78rem;color:#bacfdf;}
+
+  /* 资讯 */
+  .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;}
+  .news-card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.25rem;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:.4rem;
+    transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .news-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+  .news-date{font-size:.78rem;color:var(--brand-2);font-weight:700;letter-spacing:.06em;}
+  .news-card h3{font-size:1rem;margin:0;}
+  .news-card p{font-size:.88rem;color:var(--ink-soft);margin:0;}
+
+  /* FAQ */
+  .faq{display:grid;gap:.7rem;max-width:900px;}
+  .faq details{
+    background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    box-shadow:var(--shadow-sm);
+  }
+  .faq details[open]{border-color:var(--brand-2);}
+  .faq summary{
+    cursor:pointer;padding:.95rem 1.1rem;font-weight:700;color:var(--brand);
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;list-style:none;font-size:.98rem;
+  }
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary::after{content:"+";font-size:1.25rem;color:var(--accent);font-weight:700;line-height:1;}
+  .faq details[open] summary::after{content:"–";}
+  .faq .faq-body{padding:0 1.1rem 1.05rem;color:var(--ink-soft);font-size:.93rem;}
+  .faq .faq-body p:last-child{margin-bottom:0;}
+
+  /* 订阅/入档 */
+  .join{
+    background:var(--white);border:1px solid var(--line);border-radius:18px;
+    padding:clamp(1.5rem,4vw,2.4rem);box-shadow:var(--shadow-sm);
+    display:grid;grid-template-columns:1.1fr 1fr;gap:1.6rem;align-items:center;
+  }
+  .form-row{display:flex;gap:.6rem;flex-wrap:wrap;}
+  .form-row input{
+    flex:1 1 200px;min-width:0;padding:.7rem .9rem;border:1px solid var(--line);
+    border-radius:10px;font-size:.95rem;color:var(--ink);background:var(--bg);
+    font-family:inherit;
+  }
+  .form-row input:focus{outline:2px solid var(--brand-2);outline-offset:1px;background:#fff;}
+  .form-msg{font-size:.85rem;margin:.7rem 0 0;color:var(--brand-2);font-weight:600;min-height:1.2em;}
+
+  /* 页脚 */
+  .site-footer{background:#102438;color:#b8c9d8;padding:clamp(2.2rem,5vw,3.4rem) 0 1.4rem;margin-top:1rem;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:1.6rem;}
+  .site-footer h4{color:#fff;font-size:.95rem;margin-bottom:.7rem;letter-spacing:.04em;}
+  .site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;font-size:.88rem;}
+  .site-footer a{color:#b8c9d8;}
+  .site-footer a:hover{color:var(--accent);}
+  .footer-brand p{font-size:.88rem;color:#9fb4c6;max-width:36ch;}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1.1rem;
+    display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.8rem;color:#8fa6ba;
+  }
+
+  /* 回到顶部 */
+  .to-top{
+    position:fixed;right:1rem;bottom:1rem;z-index:70;
+    width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+    background:var(--brand);color:#fff;display:grid;place-items:center;cursor:pointer;
+    box-shadow:var(--shadow);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease,background .2s ease;
+    font-size:1.05rem;
+  }
+  .to-top.show{opacity:1;visibility:visible;}
+  .to-top:hover{background:var(--brand-2);}
+
+  /* Toast */
+  .toast{
+    position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);
+    background:#102438;color:#f1f6fa;padding:.7rem 1.15rem;border-radius:10px;
+    font-size:.88rem;box-shadow:var(--shadow);opacity:0;visibility:hidden;
+    transition:all .25s ease;z-index:90;max-width:90vw;
+  }
+  .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0);}
+
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-figure{max-width:640px;}
+    .grid-3,.product-grid,.news-grid{grid-template-columns:repeat(2,1fr);}
+    .steps{grid-template-columns:repeat(2,1fr);}
+    .map-layout{grid-template-columns:1fr;}
+    .trust-band{grid-template-columns:1fr;}
+    .join{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:768px){
+    .menu-toggle{display:block;}
+    .nav-links{
+      position:absolute;top:100%;left:0;right:0;
+      flex-direction:column;align-items:stretch;gap:0;
+      background:#fff;border-bottom:1px solid var(--line);
+      padding:.5rem .9rem 1rem;display:none;box-shadow:0 12px 24px rgba(23,43,66,.10);
+    }
+    .nav-links.open{display:flex;}
+    .nav-links a{padding:.7rem .5rem;border-radius:8px;font-size:.98rem;}
+    .nav-cta{padding:.45rem .8rem;font-size:.84rem;}
+    .nav-bar{position:relative;}
+    .hero-stats{grid-template-columns:repeat(2,1fr);}
+    .grid-3,.grid-2,.product-grid,.news-grid,.steps{grid-template-columns:1fr;}
+    .trust-nums{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:420px){
+    .hero-actions .btn{width:100%;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;animation:none !important;}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="国伦品产品产区首页">
+      <span class="logo-mark" aria-hidden="true">国</span>
+      <span>国伦品产品产区<small>GUOLUNPIN ORIGIN</small></span>
+    </a>
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#overview" class="active">产区概览</a></li>
+        <li><a href="#map">产区分布</a></li>
+        <li><a href="#products">代表产品</a></li>
+        <li><a href="#quality">品控体系</a></li>
+        <li><a href="#news">产区资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <div style="display:flex;align-items:center;gap:.5rem;">
+      <a class="nav-cta" href="#join">预约产区考察</a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks" aria-label="展开导航菜单">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">ORIGIN · TRACEABILITY · QUALITY</p>
+        <h1 id="hero-title">国伦品产品产区</h1>
+        <p>国伦品产品产区以“一方水土一方物”为核心逻辑，将分散的种植、加工与仓储节点串成一张可追溯的品质地图。从海拔、土壤到采收窗口与后处理工艺，我们以公开、可查的方式记录每一段产区信息，让选择变得有依据。</p>
+        <ul class="hero-badges">
+          <li>12 个核心产区单元</li>
+          <li>四重品质核验</li>
+          <li>原产地批次编码</li>
+          <li>年度风土档案</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#map">查看产区分布</a>
+          <a class="btn btn-ghost" href="#products">浏览代表产品</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=70" alt="国伦品产品产区山地种植带与清晨雾气的航拍景观">
+        <figcaption>核心产区山地种植带：昼夜温差与坡向共同塑造原料的层次感</figcaption>
+      </figure>
+    </div>
+    <div class="wrap">
+      <div class="hero-stats" role="list" aria-label="产区关键数据">
+        <div role="listitem"><strong>12</strong><span>核心产区单元</span></div>
+        <div role="listitem"><strong>4</strong><span>品控核验环节</span></div>
+        <div role="listitem"><strong>96.4%</strong><span>批次溯源可查率</span></div>
+        <div role="listitem"><strong>38</strong><span>长期合作种植户</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 产区概览 -->
+  <section class="section" id="overview" aria-labelledby="overview-title">
+    <div class="wrap">
+      <span class="eyebrow">Overview</span>
+      <h2 id="overview-title">读懂国伦品产品产区的三个维度</h2>
+      <p class="lead">产区不是一张简单的标签，而是由自然条件、人的经验与时间共同写成的答案。国伦品产品产区从风土、工艺与流通三个维度建立描述框架，让同一件产品在不同批次之间也能保持清晰的品质脉络。</p>
+      <div class="grid grid-3" style="margin-top:1.6rem;">
+        <article class="card">
+          <span class="tag">风土</span>
+          <h3>自然条件的组合</h3>
+          <p>海拔与坡向决定光照时长，成土母质与有机质含量影响养分释放节奏，区域小气候则左右昼夜温差。国伦品产品产区为每个单元记录连续多年的气象与土壤数据，作为批次分级的底层依据。</p>
+        </article>
+        <article class="card">
+          <span class="tag">工艺</span>
+          <h3>人手上的分寸</h3>
+          <p>采收成熟度、摊放时长、干燥曲线，这些无法被简单标准化的环节，由产区工艺师依据当年原料状态逐批微调。国伦品产品产区把关键工艺节点的参数沉淀为可复盘的记录，减少经验流失。</p>
+        </article>
+        <article class="card">
+          <span class="tag">流通</span>
+          <h3>从田间到手中的链条</h3>
+          <p>原料入库即赋码，加工、仓储、出库全程记录温湿度变化。国伦品产品产区以批次编码为线索，把产地信息与流通信息对齐，形成完整闭环，便于查询与责任回溯。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 产区分布 -->
+  <section class="section section-alt" id="map" aria-labelledby="map-title">
+    <div class="wrap">
+      <span class="eyebrow">Region Map</span>
+      <h2 id="map-title">国伦品产品产区分布与分级</h2>
+      <p class="lead">依据风土表现与品质稳定性，国伦品产品产区被划分为三个梯队。梯队不代表优劣的绝对排序，而是说明该单元在香气骨架、口感厚度与耐储性上的不同侧重。</p>
+      <div class="map-layout" style="margin-top:1.6rem;">
+        <figure class="map-figure">
+          <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=70" alt="国伦品产品产区山谷与梯田分布的遥感示意场景">
+          <figcaption>产区地形示意：坡向与谷风通道决定同一区域内的微气候分异</figcaption>
+        </figure>
+        <ol class="region-list">
+          <li class="region-item">
+            <span class="no">A</span>
+            <div>
+              <h4>核心一级产区 · 云雾坡地带</h4>
+              <p>海拔 900–1300 米，昼夜温差稳定，原料香气集中、结构完整，是国伦品产品产区中年度品质波动最小的单元。</p>
+            </div>
+          </li>
+          <li class="region-item">
+            <span class="no">B</span>
+            <div>
+              <h4>协同二级产区 · 河谷缓坡带</h4>
+              <p>光照充足、排水良好，原料甜感突出，适合作为风味平衡与拼配的重要来源，承担产区产能的稳定器角色。</p>
+            </div>
+          </li>
+          <li class="region-item">
+            <span class="no">C</span>
+            <div>
+              <h4>特色三级产区 · 高地边缘带</h4>
+              <p>产量有限但个性鲜明，常见细密的花果调与清冽尾韵。国伦品产品产区将其作为小批次限量的主要取材地。</p>
+            </div>
+          </li>
+          <li class="region-item">
+            <span class="no">D</span>
+            <div>
+              <h4>协同加工节点 · 初制与仓储区</h4>
+              <p>紧邻产区的初制点与恒温仓储点，缩短原料在途时间，让国伦品产品产区的风味表达更接近采摘当日的状态。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 代表产品 -->
+  <section class="section" id="products" aria-labelledby="products-title">
+    <div class="wrap">
+      <span class="eyebrow">Products</span>
+      <h2 id="products-title">来自不同产区的代表产品</h2>
+      <p class="lead">同一片产区，不同的小地块与工艺路线会呈现截然不同的风格。以下产品均标注所属产区单元与批次特征，点击筛选可快速定位到你关心的梯队。</p>
+      <div class="filter-bar" role="group" aria-label="按产区梯队筛选产品">
+        <button class="chip" data-filter="all" aria-pressed="true">全部产品</button>
+        <button class="chip" data-filter="A" aria-pressed="false">一级产区</button>
+        <button class="chip" data-filter="B" aria-pressed="false">二级产区</button>
+        <button class="chip" data-filter="C" aria-pressed="false">三级产区</button>
+      </div>
+      <div class="product-grid" id="productGrid">
+        <article class="product-card" data-region="A">
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=700&q=70" alt="国伦品产品产区一级产区云雾坡原料制成的代表产品外观">
+          <div class="product-body">
+            <h3>云雾坡 · 单一批次原料</h3>
+            <p>香气集中，入口结构完整，尾段干净。适合作为了解国伦品产品产区一级单元的入门选择。</p>
+            <div class="product-meta">
+              <span class="origin">A 级产区</span>
+              <button class="like-btn" data-liked="false" aria-pressed="false"><span class="heart" aria-hidden="true">♡</span><span class="like-count">128</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="product-card" data-region="B">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=700&q=70" alt="国伦品产品产区河谷缓坡带原料的产品包装与原料细节">
+          <div class="product-body">
+            <h3>河谷缓坡 · 风味平衡款</h3>
+            <p>甜感明亮，酸质柔和，口感圆润。国伦品产品产区中更适合日常饮用的稳定批次。</p>
+            <div class="product-meta">
+              <span class="origin">B 级产区</span>
+              <button class="like-btn" data-liked="false" aria-pressed="false"><span class="heart" aria-hidden="true">♡</span><span class="like-count">96</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="product-card" data-region="C">
+          <img src="https://images.unsplash.com/photo-1461988320302-91bde64fc8e4?auto=format&fit=crop&w=700&q=70" alt="国伦品产品产区高地边缘带小批次原料的特写">
+          <div class="product-body">
+            <h3>高地边缘 · 小批次限量</h3>
+            <p>细密花果调，尾韵清冽。产量有限，是国伦品产品产区中风格辨识度较高的一支。</p>
+            <div class="product-meta">
+              <span class="origin">C 级产区</span>
+              <button class="like-btn" data-liked="false" aria-pressed="false"><span class="heart" aria-hidden="true">♡</span><span class="like-count">74</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="product-card" data-region="A">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=70" alt="国伦品产品产区核心一级产区年度拼配产品展示">
+          <div class="product-body">
+            <h3>核心单元 · 年度拼配</h3>
+            <p>以一级产区为主体、二级产区做支撑，追求年度之间的风格一致性，体现国伦品产品产区的稳定表达。</p>
+            <div class="product-meta">
+              <span class="origin">A 级产区</span>
+              <button class="like-btn" data-liked="false" aria-pressed="false"><span class="heart" aria-hidden="true">♡</span><span class="like-count">153</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="product-card" data-region="B">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=70" alt="国伦品产品产区二级产区原料的日常口粮产品">
+          <div class="product-body">
+            <h3>日常口粮 · 缓坡精选</h3>
+            <p>耐冲泡、风味亲和。国伦品产品产区面向高频饮用场景设计的一支，性价比与稳定性兼顾。</p>
+            <div class="product-meta">
+              <span class="origin">B 级产区</span>
+              <button class="like-btn" data-liked="false" aria-pressed="false"><span class="heart" aria-hidden="true">♡</span><span class="like-count">211</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="product-card" data-region="C">
+          <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=700&q=70" alt="国伦品产品产区高地边缘带特色工艺产品">
+          <div class="product-body">
+            <h3>特色工艺 · 高地试制</h3>
+            <p>延长低温干燥曲线，保留更多挥发性香气。国伦品产品产区用于探索风味边界的试验批次。</p>
+            <div class="product-meta">
+              <span class="origin">C 级产区</span>
+              <button class="like-btn" data-liked="false" aria-pressed="false"><span class="heart" aria-hidden="true">♡</span><span class="like-count">58</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 品控体系 -->
+  <section class="section section-alt" id="quality" aria-labelledby="quality-title">
+    <div class="wrap">
+      <span class="eyebrow">Quality Control</span>
+      <h2 id="quality-title">国伦品产品产区的四重品控</h2>
+      <p class="lead">产区信息只有落到具体的检验动作上才有意义。国伦品产品产区把品控拆成四个递进环节，每个环节都留下可复核的记录，形成从地块到成品的完整链路。</p>
+      <div class="steps" style="margin-top:1.6rem;">
+        <article class="step">
+          <h3>地块初检</h3>
+          <p>采收前对地块做成熟度抽检与农残筛查，确认原料具备进入国伦品产品产区批次体系的基本条件。</p>
+        </article>
+        <article class="step">
+          <h3>入厂复检</h3>
+          <p>原料到厂后复核水分、杂质与感官表现，按结果分配至对应工艺路线，避免混批影响风味一致性。</p>
+        </article>
+        <article class="step">
+          <h3>过程记录</h3>
+          <p>关键工艺节点的温度、时长与操作人逐批记录，形成可回溯的工艺档案，让国伦品产品产区的每批产品都有据可查。</p>
+        </article>
+        <article class="step">
+          <h3>成品终检</h3>
+          <p>出库前完成感官与理化双项核验，合格后赋码封样，批次编码与产区单元一一对应，确保信息闭环。</p>
+        </article>
+      </div>
+      <div class="trust-band" style="margin-top:2rem;">
+        <div>
+          <h2>用数据说明产区可信度</h2>
+          <p>国伦品产品产区持续记录气象、土壤与批次检验数据，并按年度发布风土档案摘要。我们不把产区当作营销标签，而是当作一份需要被持续验证的公共记录。</p>
+        </div>
+        <div class="trust-nums">
+          <div><strong>96.4%</strong><span>批次溯源可查率</span></div>
+          <div><strong>38</strong><span>长期合作种植户</span></div>
+          <div><strong>12</strong><span>核心产区单元</span></div>
+          <div><strong>4</strong><span>品控核验环节</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 资讯 -->
+  <section class="section" id="news" aria-labelledby="news-title">
+    <div class="wrap">
+      <span class="eyebrow">Journal</span>
+      <h2 id="news-title">产区资讯与风土观察</h2>
+      <p class="lead">产区的状态每年都在变化，采收窗口、降水节奏与工艺调整都会改写风味结果。这里记录国伦品产品产区的近期动态与观察笔记。</p>
+      <div class="news-grid" style="margin-top:1.6rem;">
+        <article class="news-card">
+          <span class="news-date">2026 · 11</span>
+          <h3>云雾坡地带完成年度土壤复测</h3>
+          <p>本年度复测覆盖一级产区的全部核心地块，重点跟踪有机质含量与排水条件变化，为下一季原料分级提供依据。</p>
+        </article>
+        <article class="news-card">
+          <span class="news-date">2026 · 10</span>
+          <h3>河谷缓坡带采收窗口整体前移</h3>
+          <p>受秋季光照节奏影响，二级产区的适宜采收期较往年略有提前，工艺团队已同步调整摊放与干燥参数。</p>
+        </article>
+        <article class="news-card">
+          <span class="news-date">2026 · 09</span>
+          <h3>高地边缘带试制批次进入复评</h3>
+          <p>延长低温干燥的试验路线进入第二轮感官复评，若稳定性达标，将作为特色产品线的固定工艺保留。</p>
+        </article>
+        <article class="news-card">
+          <span class="news-date">2026 · 08</span>
+          <h3>初制节点完成温湿度联动改造</h3>
+          <p>紧邻产区的初制点升级环境监控系统，原料在途与摊放阶段的温湿度数据将并入批次档案。</p>
+        </article>
+        <article class="news-card">
+          <span class="news-date">2026 · 07</span>
+          <h3>产区溯源查询页面完成改版</h3>
+          <p>新版查询入口支持按批次编码与产区单元双向检索，同时展示该批次的品控核验结论摘要。</p>
+        </article>
+        <article class="news-card">
+          <span class="news-date">2026 · 06</span>
+          <h3>与种植户共建风土记录规范</h3>
+          <p>国伦品产品产区与长期合作种植户统一记录口径，覆盖物候、采收与初制环节，提升跨单元数据可比性。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-alt" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <span class="eyebrow">FAQ</span>
+      <h2 id="faq-title">关于国伦品产品产区的常见问题</h2>
+      <p class="lead">以下整理了用户最常提出的疑问，覆盖产区分级、批次查询与选购建议。</p>
+      <div class="faq" style="margin-top:1.4rem;">
+        <details open>
+          <summary>国伦品产品产区的分级是固定的吗？</summary>
+          <div class="faq-body"><p>分级以近三年风土数据与品质稳定性为基础，按年度复评。若某单元连续出现明显波动，会调整其分级并同步更新批次标注，保证信息与实际状态一致。</p></div>
+        </details>
+        <details>
+          <summary>如何查询自己购买产品的所属产区？</summary>
+          <div class="faq-body"><p>每件产品包装均附批次编码，可在溯源查询入口输入编码，查看所属产区单元、采收年份与品控核验结论摘要。若编码无法识别，建议联系购买渠道核对。</p></div>
+        </details>
+        <details>
+          <summary>一级产区的产品一定更适合日常饮用吗？</summary>
+          <div class="faq-body"><p>不一定。一级产区的优势在于结构完整与稳定性，二级产区在甜感与亲和度上同样出色，更适合高频饮用。选择应结合个人口感偏好与使用场景。</p></div>
+        </details>
+        <details>
+          <summary>小批次限量产品的产量为何较少？</summary>
+          <div class="faq-body"><p>高地边缘带地块分散、单块面积有限，加上试制工艺对原料成熟度要求更严，可纳入批次的原料数量天然受限，因此年度产量较少。</p></div>
+        </details>
+        <details>
+          <summary>产区考察预约需要提前多久？</summary>
+          <div class="faq-body"><p>建议至少提前两周提交预约信息。采收季（每年 9 月至 11 月）为考察高峰，需更早安排。提交后我们会根据产区接待能力与天气条件确认具体时间。</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 入档/订阅 -->
+  <section class="section" id="join" aria-labelledby="join-title">
+    <div class="wrap">
+      <div class="join">
+        <div>
+          <span class="eyebrow">Join</span>
+          <h2 id="join-title">订阅国伦品产品产区年度风土档案</h2>
+          <p class="lead">留下邮箱，即可在每季收到产区气象摘要、采收进度与批次发布提醒。我们只发送与产区相关的内容，不打扰、不外借。</p>
+        </div>
+        <div>
+          <form id="joinForm" novalidate>
+            <label for="emailInput" style="font-size:.88rem;font-weight:700;color:var(--brand);display:block;margin-bottom:.4rem;">邮箱地址</label>
+            <div class="form-row">
+              <input type="email" id="emailInput" name="email" placeholder="请输入常用邮箱" autocomplete="email" required>
+              <button class="btn btn-primary" type="submit">提交订阅</button>
+            </div>
+            <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h4>国伦品产品产区</h4>
+        <p>以风土记录与批次溯源为基础，持续呈现产区分布、品质标准与产品脉络，让每一次选择都有据可依。</p>
+      </div>
+      <div>
+        <h4>产区导航</h4>
+        <ul>
+          <li><a href="#overview">产区概览</a></li>
+          <li><a href="#map">产区分布</a></li>
+          <li><a href="#products">代表产品</a></li>
+          <li><a href="#quality">品控体系</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>内容与支持</h4>
+        <ul>
+          <li><a href="#news">产区资讯</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#join">风土档案订阅</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <ul>
+          <li>产区考察预约：工作日 9:00–17:30</li>
+          <li>批次查询：支持按编码与产区单元检索</li>
+          <li>邮箱：origin@guolunpin.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 国伦品产品产区 · 保留所有权利</span>
+      <span>产区信息以批次档案为准 · 页面内容持续更新</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.guolunpin.com/#org",
+      "name": "国伦品产品产区",
+      "url": "https://www.guolunpin.com/",
+      "description": "国伦品产品产区官方页面，呈现核心产区分布、风土特征、品控标准与代表产品。",
+      "email": "origin@guolunpin.com"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.guolunpin.com/#site",
+      "url": "https://www.guolunpin.com/",
+      "name": "国伦品产品产区",
+      "inLanguage": "zh-CN",
+      "publisher": {"@id": "https://www.guolunpin.com/#org"}
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var menuToggle = document.getElementById('menuToggle');
+  var navLinks = document.getElementById('navLinks');
+  if(menuToggle && navLinks){
+    menuToggle.addEventListener('click', function(){
+      var open = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuToggle.textContent = open ? '✕' : '☰';
+    });
+    navLinks.addEventListener('click', function(e){
+      if(e.target.tagName === 'A'){
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded','false');
+        menuToggle.textContent = '☰';
+      }
+    });
+  }
+
+  /* 导航高亮 */
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var navAnchors = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  if('IntersectionObserver' in window && sections.length){
+    var navObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          var id = entry.target.getAttribute('id');
+          navAnchors.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+    sections.forEach(function(s){ navObserver.observe(s); });
+  }
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    if(!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 产品筛选 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.product-card'));
+  var grid = document.getElementById('productGrid');
+  function applyFilter(filter){
+    var visible = 0;
+    cards.forEach(function(card){
+      var match = (filter === 'all') || (card.getAttribute('data-region') === filter);
+      card.style.display = match ? '' : 'none';
+      if(match) visible++;
+    });
+    var tip = document.getElementById('emptyTip');
+    if(visible === 0){
+      if(!tip){
+        tip = document.createElement('div');
+        tip.id = 'emptyTip';
+        tip.className = 'empty-tip';
+        tip.textContent = '该产区梯队暂无已上架产品，试试切换其他产区。';
+        grid.appendChild(tip);
+      }
+    } else if(tip){
+      tip.remove();
+    }
+    chips.forEach(function(c){
+      var on = c.getAttribute('data-filter') === filter;
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      applyFilter(chip.getAttribute('data-filter'));
+      showToast('已筛选：' + chip.textContent.trim());
+    });
+  });
+
+  /* 点赞 */
+  Array.prototype.forEach.call(document.querySelectorAll('.like-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var liked = btn.getAttribute('data-liked') === 'true';
+      var countEl = btn.querySelector('.like-count');
+      var heartEl = btn.querySelector('.heart');
+      var n = parseInt(countEl.textContent, 10) || 0;
+      if(liked){
+        n = Math.max(0, n - 1);
+        btn.setAttribute('data-liked','false');
+        btn.setAttribute('aria-pressed','false');
+        heartEl.textContent = '♡';
+      }else{
+        n = n + 1;
+        btn.setAttribute('data-liked','true');
+        btn.setAttribute('aria-pressed','true');
+        heartEl.textContent = '♥';
+        showToast('已加入你的心动清单');
+      }
+      countEl.textContent = n;
+    });
+  });
+
+  /* 订阅表单 */
+  var joinForm = document.getElementById('joinForm');
+  var formMsg = document.getElementById('formMsg');
+  if(joinForm){
+    joinForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var input = document.getElementById('emailInput');
+      var val = (input.value || '').trim();
+      var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+      if(!ok){
+        formMsg.style.color = '#b5443a';
+        formMsg.textContent = '邮箱格式似乎不正确，请检查后再提交。';
+        input.focus();
+        return;
+      }
+      formMsg.style.color = 'var(--brand-2)';
+      formMsg.textContent = '订阅成功，下一期风土档案将发送至 ' + val;
+      joinForm.reset();
+      showToast('订阅成功，感谢关注产区动态');
+    });
+  }
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  function onScroll(){
+    if(window.scrollY > 520){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
